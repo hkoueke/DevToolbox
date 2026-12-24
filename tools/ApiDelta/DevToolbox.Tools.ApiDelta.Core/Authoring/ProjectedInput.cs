@@ -7,7 +7,7 @@ namespace DevToolbox.Tools.ApiDelta.Core.Authoring;
 /// <summary>Retrouve les schémas des champs sans modifier les composants de la projection.</summary>
 internal sealed class ProjectedInput(MappingNode operation, SpecNode document)
 {
-    internal MappingNode? RequestBody => Resolve(operation.Find("requestBody"), []);
+    internal MappingNode? RequestBody => Resolve(operation.Find("requestBody"), new(StringComparer.Ordinal));
 
     internal MappingNode? Content => RequestBody?.Find("content") as MappingNode;
 
@@ -17,10 +17,10 @@ internal sealed class ProjectedInput(MappingNode operation, SpecNode document)
         {
             foreach (MappingEntry media in content.Entries)
             {
-                if (media.Value is MappingNode body && Find(body.Find("schema"), placement.Field, []) is { } found)
+                if (media.Value is MappingNode body && Find(body.Find("schema"), placement.Field, new(StringComparer.Ordinal)) is { } found)
                 {
                     if (placement.Location is not ParameterLocation.Body
-                        && Resolve(found, [])?.Find("type") is ScalarNode type && type.Text is "object" or "array")
+                        && Resolve(found, new(StringComparer.Ordinal))?.Find("type") is ScalarNode type && type.Text is "object" or "array")
                     {
                         throw new InvalidOperationException("Le champ « " + placement.Field + " » n'est pas un scalaire ; placez-le dans le corps.");
                     }
@@ -53,7 +53,7 @@ internal sealed class ProjectedInput(MappingNode operation, SpecNode document)
     internal MappingNode BodySchema(IReadOnlyList<FieldPlacement> fields)
     {
         MappingNode? original = Content is { Entries.Count: > 0 } content && content.Entries[0].Value is MappingNode media
-            ? Resolve(media.Find("schema"), []) : null;
+            ? Resolve(media.Find("schema"), new(StringComparer.Ordinal)) : null;
         if (original is not null && Compositions.Any(keyword => original.Find(keyword) is SequenceNode))
         {
             return ComposedBody(original, fields);
@@ -91,7 +91,7 @@ internal sealed class ProjectedInput(MappingNode operation, SpecNode document)
     private MappingNode ComposedBody(MappingNode original, IReadOnlyList<FieldPlacement> fields)
     {
         HashSet<string> names = new(StringComparer.Ordinal);
-        PropertyNames(original, names, []);
+        PropertyNames(original, names, new(StringComparer.Ordinal));
         if (!names.SetEquals(fields.Select(field => field.Field))
             || fields.Any(field => !string.Equals(field.Field, field.Effective, StringComparison.Ordinal)))
         {
