@@ -30,7 +30,7 @@
       l'outil publie n'est sérialisé depuis son modèle. Le lecteur YAML de Microsoft.OpenApi est
       volontairement absent : il apporterait SharpYaml, donc un second analyseur YAML dans le processus.
     -->
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <PackageVersion Include="Microsoft.OpenApi" Version="3.10.2" />
   </ItemGroup>
   <ItemGroup Label="Testing">
