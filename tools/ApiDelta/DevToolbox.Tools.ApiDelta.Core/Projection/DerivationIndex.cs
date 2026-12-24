@@ -46,7 +46,9 @@ public sealed class DerivationIndex
 
     /// <summary>Un index vide : le candidat n'est pas un contrat de service.</summary>
     public static DerivationIndex Empty { get; } = new(
-        [], [], [], [], new Dictionary<string, DerivedRoute>(StringComparer.Ordinal));
+        new(StringComparer.Ordinal), new(StringComparer.Ordinal),
+        new(StringComparer.Ordinal), new(StringComparer.Ordinal),
+        new Dictionary<string, DerivedRoute>(StringComparer.Ordinal));
 
     /// <summary>L'itinéraire dérivé de chaque opération, et comment il l'a été.</summary>
     /// <remarks>

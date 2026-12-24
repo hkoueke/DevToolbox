@@ -134,7 +134,7 @@ public sealed class DocumentComparer : IDocumentComparer
         MetamodelEntry entry = _metamodel.Resolve(before.Location, version);
 
         Dictionary<string, SpecNode> current = Index(after, entry.Identity, version);
-        HashSet<string> seen = [];
+        HashSet<string> seen = new(StringComparer.Ordinal);
 
         for (int index = 0; index < before.Items.Count; index++)
         {

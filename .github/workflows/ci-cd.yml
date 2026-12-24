@@ -22,8 +22,6 @@ on:
   pull_request:
     branches: [master, develop]
   workflow_dispatch:
-  schedule:
-    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
@@ -202,7 +200,7 @@ jobs:
         with:
           name: ${{ steps.package.outputs.name }}
           path: artifacts/release
-          retention-days: 90
+          retention-days: 3
 
       - name: Créer ou compléter la release GitHub
         env:
@@ -250,10 +248,10 @@ jobs:
             gh release create $tag @assets @flags
           }
 
-  # Audit hebdomadaire et manuel de la reintegration des releases/hotfixes.
+  # Audit manuel de la reintegration des releases/hotfixes.
   # Independante de build : une release publiee ne bloque pas les PR pendant son backmerge.
   gitflow-sync:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
       - name: Extraire les branches pour verifier la synchronisation
