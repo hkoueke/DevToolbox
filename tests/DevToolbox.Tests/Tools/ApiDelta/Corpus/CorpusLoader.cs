@@ -136,7 +136,7 @@ internal static class CorpusLoader
                 .Append("niveau").Append(level.ToString(CultureInfo.InvariantCulture)).AppendLine(":");
         }
 
-        builder.Append(new string(' ', 16 + depth)).AppendLine("type: string");
+        builder.Append(' ', 16 + depth).AppendLine("type: string");
 
         return builder.ToString();
     }
